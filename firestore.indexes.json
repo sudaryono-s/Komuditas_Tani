@@ -1,0 +1,15 @@
+{
+  "indexes": [
+    { "collectionGroup": "harga", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "komoditas", "order": "ASCENDING" }, { "fieldPath": "wilayah", "order": "ASCENDING" }, { "fieldPath": "bulan", "order": "ASCENDING" } ] },
+    { "collectionGroup": "mingguan", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "komoditas", "order": "ASCENDING" }, { "fieldPath": "wilayah", "order": "ASCENDING" }, { "fieldPath": "tahun", "order": "ASCENDING" } ] },
+    { "collectionGroup": "terbaru", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "komoditas", "order": "ASCENDING" }, { "fieldPath": "level", "order": "ASCENDING" } ] },
+    { "collectionGroup": "terbaru", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "sumber", "order": "ASCENDING" }, { "fieldPath": "komoditas", "order": "ASCENDING" } ] },
+    { "collectionGroup": "entri", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "metode", "order": "ASCENDING" }, { "fieldPath": "tanggal", "order": "ASCENDING" } ] }
+  ],
+  "fieldOverrides": []
+}

@@ -1,0 +1,66 @@
+{
+  "_petunjuk": "Semua URL di bawah BELUM DIVERIFIKASI. Jalankan workflow 'Cek Endpoint' di tab Actions, lihat hasilnya, lalu ubah url/kode di sini dan set aktif=true. Placeholder: {prov} {kab} {level} {tgl} {tglDMY} {mulai} {selesai} {mulaiDMY} {selesaiDMY}.",
+  "kodeWilayahBps": {
+    "nasional": { "prov": "", "kab": "" },
+    "jatim": { "prov": "35", "kab": "" },
+    "nganjuk": { "prov": "35", "kab": "3518" },
+    "madiun": { "prov": "35", "kab": "3577" },
+    "kediri": { "prov": "35", "kab": "3571" },
+    "jombang": { "prov": "35", "kab": "3517" },
+    "probolinggo": { "prov": "35", "kab": "3574" },
+    "surabaya": { "prov": "35", "kab": "3578" },
+    "malang": { "prov": "35", "kab": "3573" },
+    "brebes": { "prov": "33", "kab": "3329" }
+  },
+  "sumber": {
+    "bapanas": {
+      "nama": "Panel Harga Badan Pangan Nasional",
+      "aktif": false,
+      "format": "json",
+      "metode": "GET",
+      "url": "https://api-panelhargav2.badanpangan.go.id/api/front/harga-pangan-informasi?province_id={prov}&city_id={kab}&level_harga_id={level}&period_date={tglDMY}%20-%20{tglDMY}",
+      "urlRentang": "https://api-panelhargav2.badanpangan.go.id/api/front/harga-pangan-informasi?province_id={prov}&city_id={kab}&level_harga_id={level}&period_date={mulaiDMY}%20-%20{selesaiDMY}",
+      "level": { "produsen": "1", "konsumen": "3" },
+      "wilayah": ["nasional", "jatim", "nganjuk", "madiun", "kediri", "jombang", "probolinggo", "surabaya", "malang", "brebes"],
+      "kodeWilayah": {}
+    },
+    "pihps": {
+      "nama": "PIHPS Nasional - Bank Indonesia",
+      "aktif": false,
+      "format": "json",
+      "metode": "GET",
+      "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetGridDataDaerah?price_type_id={level}&comcat_id=&province_id={prov}&regency_id={kab}&market_id=&tipe_laporan=1&start_date={tgl}&end_date={tgl}",
+      "urlRentang": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetGridDataDaerah?price_type_id={level}&comcat_id=&province_id={prov}&regency_id={kab}&market_id=&tipe_laporan=1&start_date={mulai}&end_date={selesai}",
+      "level": { "konsumen": "1", "grosir": "2", "produsen": "4" },
+      "wilayah": ["nasional", "jatim", "madiun", "kediri", "probolinggo", "surabaya", "malang"],
+      "kodeWilayah": {}
+    },
+    "siskaperbapo": {
+      "nama": "SISKAPERBAPO Disperindag Jatim",
+      "aktif": false,
+      "format": "html",
+      "metode": "POST",
+      "url": "https://siskaperbapo.jatimprov.go.id/harga/tabel.nodesign/",
+      "body": "tanggal={tgl}&kabkota={kab}&pasar=",
+      "level": { "konsumen": "" },
+      "wilayah": ["nganjuk", "madiun", "kediri", "jombang", "probolinggo", "surabaya", "malang"],
+      "kodeWilayah": {
+        "nganjuk": { "kab": "nganjukkab" }, "madiun": { "kab": "madiunkota" }, "kediri": { "kab": "kedirikota" },
+        "jombang": { "kab": "jombangkab" }, "probolinggo": { "kab": "probolinggokota" },
+        "surabaya": { "kab": "surabayakota" }, "malang": { "kab": "malangkota" }
+      }
+    },
+    "bps": {
+      "nama": "Badan Pusat Statistik (bulanan)",
+      "aktif": false,
+      "format": "bps",
+      "catatan": "Butuh secret BPS_API_KEY (gratis di webapi.bps.go.id). Isi 'var' dengan ID variabel harga gabah, dan 'turvar' dengan pemetaan kode ke komoditas.",
+      "url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/{domain}/var/{var}/th/{th}/key/{key}",
+      "var": "",
+      "turvar": { "GKP": "gabah_gkp", "GKG": "gabah_gkg" },
+      "domain": { "nasional": "0000", "jatim": "3500" },
+      "level": { "produsen": "" },
+      "wilayah": ["nasional", "jatim"]
+    }
+  }
+}

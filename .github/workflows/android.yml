@@ -1,0 +1,59 @@
+name: Build APK Android
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - name: Build web
+        run: npm run build
+        env:
+          VITE_FIREBASE_CONFIG: ${{ secrets.FIREBASE_WEB_CONFIG }}
+          VITE_ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+      - name: Siapkan proyek Android
+        env:
+          GSJ: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          npx cap add android
+          npx cap sync android
+          if [ -n "$GSJ" ]; then printf '%s' "$GSJ" > android/app/google-services.json
+          else echo "PERINGATAN: GOOGLE_SERVICES_JSON kosong, notifikasi HP tidak aktif"; fi
+          # nomor versi = nomor build, agar APK baru bisa memperbarui yang lama
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+      # Kunci tanda tangan APK: dari secret jika ada; jika tidak, dibuat sekali lalu disimpan di cache.
+      - name: Ambil kunci dari cache
+        uses: actions/cache@v4
+        with: { path: kunci.keystore, key: kunci-apk-v1 }
+      - name: Siapkan kunci tanda tangan
+        run: |
+          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > kunci.keystore
+            echo "KS_PASS=${{ secrets.KEYSTORE_PASSWORD }}" >> $GITHUB_ENV
+          else
+            [ -f kunci.keystore ] || keytool -genkeypair -keystore kunci.keystore -storepass hargatani -keypass hargatani -alias hargatani -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Harga Tani"
+            echo "KS_PASS=hargatani" >> $GITHUB_ENV
+          fi
+      - name: Build APK
+        run: |
+          cd android
+          ./gradlew assembleRelease --no-daemon
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/apksigner sign \
+            --ks ../kunci.keystore --ks-pass env:KS_PASS --ks-key-alias hargatani \
+            --out ../HargaTaniMlorah.apk app/build/outputs/apk/release/app-release-unsigned.apk
+      - name: Terbitkan di Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v1.0.{0}', github.run_number) }}
+          name: Harga Tani Mlorah 1.0.${{ github.run_number }}
+          body: Unduh HargaTaniMlorah.apk di bawah ini dan pasang di HP Android.
+          files: HargaTaniMlorah.apk

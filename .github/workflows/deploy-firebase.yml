@@ -1,0 +1,31 @@
+name: Deploy Firebase (database rules + web)
+on:
+  push:
+    branches: [main]
+    paths: ['firestore.rules', 'firestore.indexes.json', 'firebase.json', 'src/**', 'index.html', 'public/**', 'shared/**', 'package.json']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - name: Build web
+        run: npm run build
+        env:
+          VITE_FIREBASE_CONFIG: ${{ secrets.FIREBASE_WEB_CONFIG }}
+          VITE_ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+      - name: Isi email admin ke rules
+        run: |
+          EMAIL=$(echo "${{ secrets.ADMIN_EMAIL }}" | tr 'A-Z' 'a-z')
+          test -n "$EMAIL" || { echo "Secret ADMIN_EMAIL kosong"; exit 1; }
+          sed -i "s/__ADMIN_EMAIL__/$EMAIL/" firestore.rules
+      - name: Deploy
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          npx -y firebase-tools@latest deploy --only firestore,hosting --project "${{ secrets.FIREBASE_PROJECT_ID }}" --non-interactive --force

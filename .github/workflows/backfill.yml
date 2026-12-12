@@ -1,0 +1,26 @@
+name: Ambil Data Historis (3 tahun)
+on:
+  workflow_dispatch:
+    inputs:
+      mulai: { description: 'Tanggal mulai (YYYY-MM-DD)', default: '2023-12-01' }
+      selesai: { description: 'Tanggal selesai (kosong = hari ini)', default: '' }
+      sumber:
+        description: 'Sumber'
+        type: choice
+        options: ['', bapanas, pihps, siskaperbapo, bps]
+        default: ''
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults: { run: { working-directory: scraper } }
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      BPS_API_KEY: ${{ secrets.BPS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-audit --no-fund
+      - run: node jobs/backfill.js --mulai=${{ inputs.mulai }} ${{ inputs.selesai && format('--selesai={0}', inputs.selesai) || '' }} ${{ inputs.sumber && format('--sumber={0}', inputs.sumber) || '' }}
+      - run: node jobs/mingguan.js --semua

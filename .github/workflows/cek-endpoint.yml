@@ -1,0 +1,17 @@
+name: Cek Endpoint Sumber Data
+on:
+  workflow_dispatch:
+    inputs:
+      tanggal: { description: 'Tanggal uji (YYYY-MM-DD, kosong = kemarin)', default: '' }
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: scraper } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-audit --no-fund
+      - run: node jobs/cek-endpoint.js ${{ inputs.tanggal && format('--tanggal={0}', inputs.tanggal) || '' }} | tee hasil-cek.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: hasil-cek, path: scraper/hasil-cek.txt }

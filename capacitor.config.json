@@ -1,0 +1,8 @@
+{
+  "appId": "id.mlorah.hargatani",
+  "appName": "Harga Tani Mlorah",
+  "webDir": "dist",
+  "plugins": {
+    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+  }
+}

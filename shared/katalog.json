@@ -1,0 +1,48 @@
+{
+  "zonaWaktu": "Asia/Jakarta",
+  "mulaiHistoris": "2023-12-01",
+  "desa": { "id": "mlorah", "nama": "Desa Mlorah, Kec. Rejoso, Nganjuk" },
+  "tengkulak": [
+    { "id": "T1", "nama": "Tengkulak 1" },
+    { "id": "T2", "nama": "Tengkulak 2" },
+    { "id": "T3", "nama": "Tengkulak 3" }
+  ],
+  "komoditas": [
+    { "id": "gabah_gkp", "nama": "Gabah Kering Panen (GKP)", "kelompok": "Gabah", "alias": ["gabah kering panen", "gkp"] },
+    { "id": "gabah_gkg", "nama": "Gabah Kering Giling (GKG)", "kelompok": "Gabah", "alias": ["gabah kering giling", "gkg"] },
+    { "id": "bawang_merah", "nama": "Bawang Merah", "kelompok": "Bawang Merah", "alias": ["bawang merah"] },
+    { "id": "cabai_rawit_merah", "nama": "Cabai Rawit Merah", "kelompok": "Cabai", "alias": ["cabai rawit merah", "cabe rawit merah"] },
+    { "id": "cabai_rawit_hijau", "nama": "Cabai Rawit Hijau", "kelompok": "Cabai", "alias": ["cabai rawit hijau", "cabe rawit hijau"] },
+    { "id": "cabai_merah_keriting", "nama": "Cabai Merah Keriting", "kelompok": "Cabai", "alias": ["cabai merah keriting", "cabe merah keriting"] },
+    { "id": "cabai_merah_besar", "nama": "Cabai Merah Besar", "kelompok": "Cabai", "alias": ["cabai merah besar", "cabe merah besar"] }
+  ],
+  "level": [
+    { "id": "tengkulak", "nama": "Tengkulak (desa)" },
+    { "id": "produsen", "nama": "Produsen/Petani" },
+    { "id": "grosir", "nama": "Pedagang Besar" },
+    { "id": "konsumen", "nama": "Konsumen/Eceran" }
+  ],
+  "wilayah": [
+    { "id": "mlorah", "nama": "Mlorah (Desa)", "tipe": "desa", "grup": "Desa" },
+    { "id": "nganjuk", "nama": "Kab. Nganjuk", "tipe": "kabupaten", "grup": "Fokus" },
+    { "id": "madiun", "nama": "Madiun", "tipe": "kabkota", "grup": "Kota Jatim" },
+    { "id": "kediri", "nama": "Kediri", "tipe": "kabkota", "grup": "Kota Jatim" },
+    { "id": "jombang", "nama": "Kab. Jombang", "tipe": "kabupaten", "grup": "Kota Jatim" },
+    { "id": "probolinggo", "nama": "Probolinggo", "tipe": "kabkota", "grup": "Kota Jatim" },
+    { "id": "surabaya", "nama": "Kota Surabaya", "tipe": "kota", "grup": "Kota Jatim" },
+    { "id": "malang", "nama": "Malang", "tipe": "kabkota", "grup": "Kota Jatim" },
+    { "id": "brebes", "nama": "Kab. Brebes (Jateng)", "tipe": "kabupaten", "grup": "Luar Jatim" },
+    { "id": "jatim", "nama": "Jawa Timur", "tipe": "provinsi", "grup": "Provinsi" },
+    { "id": "nasional", "nama": "Indonesia", "tipe": "nasional", "grup": "Nasional" }
+  ],
+  "acuan": {
+    "catatan": "Nilai awal, WAJIB dicek ulang dengan Peraturan Bapanas terbaru. Admin bisa mengubah di menu Admin > Acuan.",
+    "gabah_gkp": { "jenis": "HPP", "level": "produsen", "harga": 6500 },
+    "gabah_gkg": { "jenis": "HPP", "level": "produsen", "harga": 8000 },
+    "bawang_merah": { "jenis": "HAP", "level": "konsumen", "harga": 41500 },
+    "cabai_rawit_merah": { "jenis": "HAP", "level": "konsumen", "harga": 57000 },
+    "cabai_merah_keriting": { "jenis": "HAP", "level": "konsumen", "harga": 55000 },
+    "cabai_merah_besar": { "jenis": "HAP", "level": "konsumen", "harga": 55000 }
+  },
+  "ambang": { "harianPersen": 10, "mingguanPersen": 20, "validasiInputPersen": 50 }
+}
