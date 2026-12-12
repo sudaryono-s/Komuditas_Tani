@@ -103,7 +103,7 @@
       "referensi": [
         {
           "url": "https://www.bi.go.id/hargapangan/TabelHarga/PasarTradisionalDaerah",
-          "cari": "GetRef(Regency|Market)[\\s\\S]{0,400}"
+          "cari": "(function refresh[A-Za-z]*\\([\\s\\S]{0,700}|[\\s\\S]{0,250}GetRefRegency)"
         }
       ]
     },
