@@ -67,11 +67,12 @@
         "brebes"
       ],
       "kodeWilayah": {},
-      "referensi": []
+      "referensi": [],
+      "catatan": "Server Bapanas tidak bisa dihubungi dari GitHub Actions (timeout, kemungkinan hanya melayani IP Indonesia)."
     },
     "pihps": {
       "nama": "PIHPS Nasional - Bank Indonesia",
-      "aktif": false,
+      "aktif": true,
       "format": "json",
       "metode": "GET",
       "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetGridDataDaerah?price_type_id={level}&comcat_id=&province_id={prov}&regency_id={kab}&market_id=&tipe_laporan=1&start_date={tgl}&end_date={tgl}",
@@ -84,6 +85,8 @@
       "wilayah": [
         "nasional",
         "jatim",
+        "nganjuk",
+        "jombang",
         "madiun",
         "kediri",
         "probolinggo",
@@ -98,30 +101,62 @@
         "jatim": {
           "prov": "16",
           "kab": ""
+        },
+        "nganjuk": {
+          "prov": "16",
+          "kab": {
+            "produsen": "120"
+          }
+        },
+        "jombang": {
+          "prov": "16",
+          "kab": {
+            "produsen": "115"
+          }
+        },
+        "madiun": {
+          "prov": "16",
+          "kab": {
+            "konsumen": "47",
+            "grosir": "47",
+            "produsen": "142"
+          }
+        },
+        "kediri": {
+          "prov": "16",
+          "kab": {
+            "konsumen": "44",
+            "grosir": "44",
+            "produsen": "128"
+          }
+        },
+        "probolinggo": {
+          "prov": "16",
+          "kab": {
+            "konsumen": "48",
+            "grosir": "48",
+            "produsen": "137"
+          }
+        },
+        "surabaya": {
+          "prov": "16",
+          "kab": {
+            "konsumen": "42",
+            "grosir": "42",
+            "produsen": "42"
+          }
+        },
+        "malang": {
+          "prov": "16",
+          "kab": {
+            "konsumen": "43",
+            "grosir": "43",
+            "produsen": "113"
+          }
         }
       },
-      "referensi": [
-        {
-          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?price_type_id=1&ref_prov_id=16",
-          "cari": ""
-        },
-        {
-          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?price_type_id=2&ref_prov_id=16",
-          "cari": ""
-        },
-        {
-          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?price_type_id=4&ref_prov_id=16",
-          "cari": ""
-        },
-        {
-          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?price_type_id=1&ref_prov_id=14",
-          "cari": ""
-        },
-        {
-          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?price_type_id=4&ref_prov_id=14",
-          "cari": ""
-        }
-      ]
+      "referensi": [],
+      "catatan": "Terverifikasi 2026-12-12. Kode kota PIHPS berbeda per level: konsumen/grosir hanya kota besar; produsen mencakup kabupaten (Nganjuk=120). Brebes tidak tersedia di PIHPS."
     },
     "siskaperbapo": {
       "nama": "SISKAPERBAPO Disperindag Jatim",
@@ -164,7 +199,8 @@
         "malang": {
           "kab": "malangkota"
         }
-      }
+      },
+      "catatan": "Menolak akses dari GitHub Actions (HTTP 403, kemungkinan hanya melayani IP Indonesia)."
     },
     "bps": {
       "nama": "Badan Pusat Statistik (bulanan)",

@@ -13,7 +13,11 @@ export function daftarSlot(filterSumber) {
   for (const [id, cfg] of Object.entries(sumberConfig.sumber)) {
     if (!cfg.aktif || cfg.format === 'bps') continue;
     if (filterSumber && filterSumber !== id) continue;
-    for (const wilayah of cfg.wilayah) for (const level of Object.keys(cfg.level)) out.push({ sumber: id, wilayah, level });
+    for (const wilayah of cfg.wilayah) for (const level of Object.keys(cfg.level)) {
+      const kab = cfg.kodeWilayah?.[wilayah]?.kab;
+      if (kab && typeof kab === 'object' && !kab[level]) continue; // wilayah tidak tersedia di level ini
+      out.push({ sumber: id, wilayah, level });
+    }
   }
   return out;
 }

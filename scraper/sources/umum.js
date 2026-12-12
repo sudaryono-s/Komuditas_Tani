@@ -9,15 +9,18 @@ export function isiTemplate(tpl, v) {
   return tpl.replace(/\{(\w+)\}/g, (_, k) => encodeURIComponent(v[k] ?? '').replace(/%2F/g, '/'));
 }
 
-function kode(cfg, wilayah) {
-  return { ...(sumberConfig.kodeWilayahBps[wilayah] || {}), ...(cfg.kodeWilayah?.[wilayah] || {}) };
+// Kode wilayah; 'kab' boleh berupa objek per level, mis. { produsen: "120" }
+export function kode(cfg, wilayah, level) {
+  const k = { ...(sumberConfig.kodeWilayahBps[wilayah] || {}), ...(cfg.kodeWilayah?.[wilayah] || {}) };
+  if (k.kab && typeof k.kab === 'object') k.kab = k.kab[level];
+  return k;
 }
 
 export async function ambilMentah(idSumber, { wilayah, level, mulai, selesai }) {
   const cfg = sumberConfig.sumber[idSumber];
   const rentang = mulai !== selesai && cfg.urlRentang;
   const v = {
-    ...kode(cfg, wilayah), level: cfg.level[level],
+    ...kode(cfg, wilayah, level), level: cfg.level[level],
     tgl: selesai, tglDMY: keDMY(selesai), mulai, selesai, mulaiDMY: keDMY(mulai), selesaiDMY: keDMY(selesai),
   };
   const url = isiTemplate(rentang ? cfg.urlRentang : cfg.url, v);

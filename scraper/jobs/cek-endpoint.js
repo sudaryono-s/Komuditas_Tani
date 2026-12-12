@@ -10,6 +10,7 @@ for (const [id, cfg] of Object.entries(sumberConfig.sumber)) {
   if (cfg.format === 'bps') continue;
   const daftarW = process.env.CEK_REF_SAJA ? [] : [...new Set([cfg.wilayah[0], cfg.wilayah.includes('jatim') ? 'jatim' : null, cfg.wilayah.includes('nganjuk') ? 'nganjuk' : null].filter(Boolean))];
   for (const wilayah of daftarW) for (const level of Object.keys(cfg.level)) {
+    const kb = cfg.kodeWilayah?.[wilayah]?.kab; if (kb && typeof kb === 'object' && !kb[level]) continue;
     console.log(`\n========== ${id} | ${wilayah} | ${level} | ${tgl} ==========`);
     try {
       const m = await ambilMentah(id, { wilayah, level, mulai: tgl, selesai: tgl });
