@@ -7,6 +7,8 @@ jobs:
   cek:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: scraper } }
+    env:
+      BPS_API_KEY: ${{ secrets.BPS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
