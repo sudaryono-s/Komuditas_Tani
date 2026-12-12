@@ -102,20 +102,8 @@
       },
       "referensi": [
         {
-          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?ref_prov_id=16",
-          "cari": ""
-        },
-        {
-          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?province_id=16",
-          "cari": ""
-        },
-        {
-          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?prov_id=16",
-          "cari": ""
-        },
-        {
-          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?ref_prov_id=14",
-          "cari": ""
+          "url": "https://www.bi.go.id/hargapangan/TabelHarga/PasarTradisionalDaerah",
+          "cari": "GetRef(Regency|Market)[\\s\\S]{0,400}"
         }
       ]
     },
