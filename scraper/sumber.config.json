@@ -102,8 +102,24 @@
       },
       "referensi": [
         {
-          "url": "https://www.bi.go.id/hargapangan/TabelHarga/PasarTradisionalDaerah",
-          "cari": "function beforesend[A-Za-z]*\\([\\s\\S]{0,500}"
+          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?price_type_id=1&ref_prov_id=16",
+          "cari": ""
+        },
+        {
+          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?price_type_id=2&ref_prov_id=16",
+          "cari": ""
+        },
+        {
+          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?price_type_id=4&ref_prov_id=16",
+          "cari": ""
+        },
+        {
+          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?price_type_id=1&ref_prov_id=14",
+          "cari": ""
+        },
+        {
+          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?price_type_id=4&ref_prov_id=14",
+          "cari": ""
         }
       ]
     },
