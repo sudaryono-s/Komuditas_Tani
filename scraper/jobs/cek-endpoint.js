@@ -8,8 +8,8 @@ import { hariIni, tambahHari } from '../lib/tanggal.js';
 const tgl = process.argv.find((a) => a.startsWith('--tanggal='))?.split('=')[1] || tambahHari(hariIni(), -1);
 for (const [id, cfg] of Object.entries(sumberConfig.sumber)) {
   if (cfg.format === 'bps') continue;
-  const wilayah = cfg.wilayah.includes('nganjuk') ? 'nganjuk' : cfg.wilayah[0];
-  for (const level of Object.keys(cfg.level)) {
+  const daftarW = [...new Set([cfg.wilayah[0], cfg.wilayah.includes('jatim') ? 'jatim' : null, cfg.wilayah.includes('nganjuk') ? 'nganjuk' : null].filter(Boolean))];
+  for (const wilayah of daftarW) for (const level of Object.keys(cfg.level)) {
     console.log(`\n========== ${id} | ${wilayah} | ${level} | ${tgl} ==========`);
     try {
       const m = await ambilMentah(id, { wilayah, level, mulai: tgl, selesai: tgl });
@@ -19,7 +19,21 @@ for (const [id, cfg] of Object.entries(sumberConfig.sumber)) {
       try { rows = cfg.format === 'html' ? ekstrakHtml(m.teks, tgl) : ekstrakJson(JSON.parse(m.teks), tgl); } catch (e) { console.log('Gagal urai:', e.message); }
       console.log(`Terbaca ${rows.length} harga:`, JSON.stringify(rows.slice(0, 10)));
     } catch (e) {
-      console.log('GAGAL:', e.message);
+      console.log('GAGAL:', e.message, e.cause?.code || '');
     }
+  }
+}
+
+// Daftar referensi (kode wilayah, alamat API) untuk membantu konfigurasi
+for (const [id, cfg] of Object.entries(sumberConfig.sumber)) {
+  for (const ref of cfg.referensi || []) {
+    console.log(`\n---------- REFERENSI ${id}: ${ref.url}`);
+    try {
+      const res = await fetch(ref.url, { headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile', Accept: 'application/json, text/html, */*' }, signal: AbortSignal.timeout(30000) });
+      const teks = await res.text();
+      console.log(`HTTP ${res.status} | ${res.headers.get('content-type')} | ${teks.length} karakter`);
+      if (ref.cari) console.log([...new Set(teks.match(new RegExp(ref.cari, 'g')) || [])].slice(0, 40).join('\n') || '(tidak ditemukan)');
+      else console.log(teks.slice(0, 4000).replace(/\s+/g, ' '));
+    } catch (e) { console.log('GAGAL:', e.message, e.cause?.code || ''); }
   }
 }

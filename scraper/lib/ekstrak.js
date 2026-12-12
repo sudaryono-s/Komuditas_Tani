@@ -22,6 +22,8 @@ export function angka(v) {
   if (typeof v !== 'string') return null;
   const s = v.replace(/rp/gi, '').replace(/\s/g, '');
   if (!/\d/.test(s)) return null;
+  // Format Inggris dengan koma ribuan: 16,400 atau 1,234,500 (dipakai PIHPS)
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) return Number(s.replace(/,/g, ''));
   // Format Indonesia: 25.000 atau 25.000,50
   const n = Number(s.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.').replace(/[^\d.]/g, ''));
   return Number.isFinite(n) ? n : null;
