@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "134443587983",
+    "project_id": "komoditas-tani",
+    "storage_bucket": "komoditas-tani.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:134443587983:android:fbd8ff2024f0fbfbef13fa",
+        "android_client_info": {
+          "package_name": "id.mlorah.hargatani"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1sD6sY_yizGJ0zMstK1e-Dyw9_F17G1g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
