@@ -9,7 +9,7 @@ Tips: buka situs Firebase & Google Cloud di **Chrome → ⋮ → Situs desktop**
 4. **⚙️ Setelan proyek → Umum → Tambah aplikasi → Web (</>)** → nama bebas → salin isi `firebaseConfig`.
    Ubah ke format JSON (semua nama diberi tanda kutip), contoh:
    `{"apiKey":"AIza...","authDomain":"xxx.firebaseapp.com","projectId":"xxx","storageBucket":"xxx.appspot.com","messagingSenderId":"123","appId":"1:123:web:abc"}`
-5. **Tambah aplikasi → Android** → nama paket: `id.mlorah.hargatani` → unduh **google-services.json**. Buka file itu dengan aplikasi teks (mis. lewat Google Drive → Buka dengan → editor teks) lalu salin seluruh isinya.
+5. **Tambah aplikasi → Android** → nama paket: `id.mlorah.hargatani` → unduh **google-services.json** → di GitHub buka folder `config` → **Add file → Upload files** → pilih file itu → **Commit changes**.
 6. **⚙️ Setelan proyek → Akun layanan → Buat kunci pribadi baru** → file JSON terunduh. Salin seluruh isinya.
 7. Buka **console.cloud.google.com/iam-admin/iam** (pilih proyek yang sama) → cari akun `firebase-adminsdk-...` → ✏️ → tambah peran **Firebase Admin** dan **Service Usage Consumer** → Simpan.
 
@@ -23,7 +23,7 @@ Repo **Komuditas_Tani → Settings → Secrets and variables → Actions → New
 | `ADMIN_EMAIL` | Email admin (pemilik aplikasi) |
 | `FIREBASE_PROJECT_ID` | Project ID dari langkah 1.1 |
 | `FIREBASE_WEB_CONFIG` | JSON dari langkah 1.4 |
-| `GOOGLE_SERVICES_JSON` | Isi google-services.json (langkah 1.5) |
+| `GOOGLE_SERVICES_JSON` | (opsional) isi google-services.json jika tidak diunggah ke folder `config` |
 | `FIREBASE_SERVICE_ACCOUNT` | Isi JSON kunci akun layanan (langkah 1.6) |
 | `BPS_API_KEY` | (opsional) kunci gratis dari webapi.bps.go.id |
 
