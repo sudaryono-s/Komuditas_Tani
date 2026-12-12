@@ -8,7 +8,7 @@ import { hariIni, tambahHari } from '../lib/tanggal.js';
 const tgl = process.argv.find((a) => a.startsWith('--tanggal='))?.split('=')[1] || tambahHari(hariIni(), -1);
 for (const [id, cfg] of Object.entries(sumberConfig.sumber)) {
   if (cfg.format === 'bps') continue;
-  const daftarW = [...new Set([cfg.wilayah[0], cfg.wilayah.includes('jatim') ? 'jatim' : null, cfg.wilayah.includes('nganjuk') ? 'nganjuk' : null].filter(Boolean))];
+  const daftarW = process.env.CEK_REF_SAJA ? [] : [...new Set([cfg.wilayah[0], cfg.wilayah.includes('jatim') ? 'jatim' : null, cfg.wilayah.includes('nganjuk') ? 'nganjuk' : null].filter(Boolean))];
   for (const wilayah of daftarW) for (const level of Object.keys(cfg.level)) {
     console.log(`\n========== ${id} | ${wilayah} | ${level} | ${tgl} ==========`);
     try {

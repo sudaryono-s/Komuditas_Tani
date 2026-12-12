@@ -67,16 +67,7 @@
         "brebes"
       ],
       "kodeWilayah": {},
-      "referensi": [
-        {
-          "url": "https://panelharga.badanpangan.go.id/",
-          "cari": "https?://[a-zA-Z0-9.-]*badanpangan[a-zA-Z0-9./_-]*"
-        },
-        {
-          "url": "https://panelharga.badanpangan.go.id/",
-          "cari": "/_next/static/[a-zA-Z0-9./_-]+\\\\.js|src=\"[^\"]+\\\\.js\""
-        }
-      ]
+      "referensi": []
     },
     "pihps": {
       "nama": "PIHPS Nasional - Bank Indonesia",
@@ -99,19 +90,32 @@
         "surabaya",
         "malang"
       ],
-      "kodeWilayah": {},
+      "kodeWilayah": {
+        "nasional": {
+          "prov": "",
+          "kab": ""
+        },
+        "jatim": {
+          "prov": "16",
+          "kab": ""
+        }
+      },
       "referensi": [
         {
-          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefProvince",
+          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?ref_prov_id=16",
           "cari": ""
         },
         {
-          "url": "https://www.bi.go.id/hargapangan/WebSite/Home/GetProvinceAll",
+          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?province_id=16",
           "cari": ""
         },
         {
-          "url": "https://www.bi.go.id/hargapangan/TabelHarga/PasarTradisionalDaerah",
-          "cari": "(GetRef[A-Za-z]+|Get[A-Za-z]*Regency[A-Za-z]*|Get[A-Za-z]*Prov[A-Za-z]*)"
+          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?prov_id=16",
+          "cari": ""
+        },
+        {
+          "url": "https://www.bi.go.id/hargapangan/WebSite/TabelHarga/GetRefRegency?ref_prov_id=14",
+          "cari": ""
         }
       ]
     },
