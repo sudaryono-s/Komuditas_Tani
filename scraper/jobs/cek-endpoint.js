@@ -52,4 +52,15 @@ if (process.env.BPS_API_KEY) {
       for (const v of (j.data?.[1] || [])) console.log(`var ${v.var_id} | ${v.title} | ${v.unit || ''} | subjek: ${v.sub_name || ''}`);
     } catch (e) { console.log('GAGAL:', e.message, e.cause?.code || ''); }
   }
+  // Struktur data variabel gabah (tahun 2025 = th 125)
+  for (const v of ['1034', '1047']) {
+    console.log(`\n---------- BPS data var ${v} th 125`);
+    try {
+      const res = await fetch(`https://webapi.bps.go.id/v1/api/list/model/data/domain/0000/var/${v}/th/125/key/${process.env.BPS_API_KEY}`, { signal: AbortSignal.timeout(30000) });
+      const j = await res.json();
+      console.log('status', j.status, j['data-availability']);
+      for (const k of ['var', 'vervar', 'turvar', 'tahun', 'turtahun', 'labelvervar']) console.log(k, JSON.stringify(j[k]).slice(0, 1500));
+      const dc = Object.entries(j.datacontent || {}); console.log('datacontent', dc.length, JSON.stringify(dc.slice(0, 25)));
+    } catch (e) { console.log('GAGAL:', e.message); }
+  }
 } else console.log('\n(BPS_API_KEY belum diisi, cek BPS dilewati)');
