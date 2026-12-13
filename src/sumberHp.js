@@ -34,7 +34,7 @@ export async function ujiSumber(user, lapor = () => {}) {
     lapor(`Menguji ${u.id}…`);
     const item = { id: u.id, url: u.url };
     try {
-      const r = await http(u.url, { metode: u.metode, body: u.body });
+      const r = await http(u.url, { metode: u.metode, body: u.body, headers: u.headers });
       Object.assign(item, { status: r.status, ct: r.ct, panjang: r.teks.length, cuplikan: r.teks.slice(0, 2500) });
       item.temuan = Object.fromEntries((u.cari || []).map((p, i) => [`pola${i}`, cocok(r.teks, p)]));
       if (u.ikutiJs) {
@@ -99,14 +99,14 @@ export function ekstrakJson(data, tglDefault) {
   jalan(data);
   return [...out.values()];
 }
-export function ekstrakHtml(html, tgl) {
+export function ekstrakHtml(html, tgl, kolom) {
   const d = new DOMParser().parseFromString(html, 'text/html');
   const out = new Map();
   d.querySelectorAll('tr').forEach((tr) => {
     const sel = [...tr.querySelectorAll('td,th')].map((x) => x.textContent.trim());
     const kom = sel.map(komoditasDari).find(Boolean);
-    const h = sel.map(angka).find(wajar);
-    if (kom && h) out.set(kom, { komoditas: kom, tanggal: tgl, harga: h });
+    const h = kolom ? angka(tr.querySelector(kolom)?.textContent.trim() ?? '') : sel.map(angka).find(wajar);
+    if (kom && wajar(h) && !out.has(kom)) out.set(kom, { komoditas: kom, tanggal: tgl, harga: h });
   });
   return [...out.values()];
 }
@@ -132,9 +132,9 @@ export async function sinkronHp(user, { paksa = false, lapor = () => {} } = {}) 
       lapor(`${s.nama}: ${w} ${level}…`);
       const v = { ...k, kab, level: s.level[level], tgl, tglDMY: dmy(tgl) };
       try {
-        const r = await http(isi(s.url, v), { metode: s.metode, body: s.body ? isi(s.body, v) : undefined });
+        const r = await http(isi(s.url, v), { metode: s.metode, body: s.body ? isi(s.body, v) : undefined, headers: s.headers });
         if (r.status !== 200) throw new Error(`HTTP ${r.status}`);
-        const baris = s.format === 'html' ? ekstrakHtml(r.teks, tgl) : ekstrakJson(JSON.parse(r.teks), tgl);
+        const baris = s.format === 'html' ? ekstrakHtml(r.teks, tgl, s.kolomHarga) : ekstrakJson(JSON.parse(r.teks), tgl);
         for (const b of baris.filter((x) => x.tanggal === tgl)) {
           await D.simpanOtomatisHp({ sumber: id, komoditas: b.komoditas, level, wilayah: w, tanggal: tgl, harga: b.harga });
           total++;
