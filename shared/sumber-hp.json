@@ -1,23 +1,83 @@
 {
   "_petunjuk": "Sumber yang diambil LEWAT HP (internet Indonesia). File ini otomatis disalin ke Firestore config/sumberHp saat workflow Deploy Firebase berjalan, jadi perubahan tidak butuh APK baru.",
-  "versi": 2,
+  "versi": 3,
   "uji": [
     {
       "id": "bapanas-mainjs",
       "url": "https://panelharga.badanpangan.go.id/main.2d71a175d7a9a442.js",
       "cari": [
-        ".{0,120}api-panelhargav2.{0,250}",
-        "http\\.(get|post|request)\\([^;]{0,260}",
-        "[\"'`][^\"'`\\s]{0,40}(harga|komoditas|province|provinsi|kabupaten|kabkota|city|regency|level)[^\"'`\\s]{0,80}[\"'`]",
-        ".{0,120}([Xx]-[Aa]pi-[Kk]ey|Authorization|Bearer|apikey|api_key).{0,160}"
+        ".{0,500}front/harga-pangan-(table-province|informasi|bulanan-v2|table-v2)`.{0,700}",
+        ".{0,300}(level_harga_id|province_id|city_id|period_date|komoditas_id)[=:].{0,300}"
       ]
     },
     {
-      "id": "siskaperbapo-tabel",
-      "url": "https://siskaperbapo.jatimprov.go.id/harga/tabel",
+      "id": "bapanas-komoditas-1",
+      "url": "https://api-panelhargav2.badanpangan.go.id/api/front/komoditas?level_harga_id=1",
       "cari": [
-        "<script(?![^>]*src)[^>]*>[\\s\\S]*?</script>",
-        "<form[\\s\\S]*?</form>"
+        "\"[a-zA-Z_]+\":",
+        ".{0,250}([Gg]abah|GKP|Bawang [Mm]erah|Cabai Rawit Merah).{0,350}",
+        ".{0,80}Jawa (Timur|Tengah).{0,80}",
+        ".{0,60}(Nganjuk|Brebes).{0,80}"
+      ]
+    },
+    {
+      "id": "bapanas-komoditas-3",
+      "url": "https://api-panelhargav2.badanpangan.go.id/api/front/komoditas?level_harga_id=3",
+      "cari": [
+        "\"[a-zA-Z_]+\":",
+        ".{0,250}([Gg]abah|GKP|Bawang [Mm]erah|Cabai Rawit Merah).{0,350}",
+        ".{0,80}Jawa (Timur|Tengah).{0,80}",
+        ".{0,60}(Nganjuk|Brebes).{0,80}"
+      ]
+    },
+    {
+      "id": "bapanas-komoditas-7",
+      "url": "https://api-panelhargav2.badanpangan.go.id/api/front/komoditas?level_harga_id=7",
+      "cari": [
+        "\"[a-zA-Z_]+\":",
+        ".{0,250}([Gg]abah|GKP|Bawang [Mm]erah|Cabai Rawit Merah).{0,350}",
+        ".{0,80}Jawa (Timur|Tengah).{0,80}",
+        ".{0,60}(Nganjuk|Brebes).{0,80}"
+      ]
+    },
+    {
+      "id": "bapanas-provinsi",
+      "url": "https://api-panelhargav2.badanpangan.go.id/api/provinces?search=",
+      "cari": [
+        "\"[a-zA-Z_]+\":",
+        ".{0,250}([Gg]abah|GKP|Bawang [Mm]erah|Cabai Rawit Merah).{0,350}",
+        ".{0,80}Jawa (Timur|Tengah).{0,80}",
+        ".{0,60}(Nganjuk|Brebes).{0,80}"
+      ]
+    },
+    {
+      "id": "bapanas-informasi",
+      "url": "https://api-panelhargav2.badanpangan.go.id/api/front/harga-pangan-informasi",
+      "cari": [
+        "\"[a-zA-Z_]+\":",
+        ".{0,250}([Gg]abah|GKP|Bawang [Mm]erah|Cabai Rawit Merah).{0,350}",
+        ".{0,80}Jawa (Timur|Tengah).{0,80}",
+        ".{0,60}(Nganjuk|Brebes).{0,80}"
+      ]
+    },
+    {
+      "id": "bapanas-table-province",
+      "url": "https://api-panelhargav2.badanpangan.go.id/api/front/harga-pangan-table-province?level_harga_id=1",
+      "cari": [
+        "\"[a-zA-Z_]+\":",
+        ".{0,250}([Gg]abah|GKP|Bawang [Mm]erah|Cabai Rawit Merah).{0,350}",
+        ".{0,80}Jawa (Timur|Tengah).{0,80}",
+        ".{0,60}(Nganjuk|Brebes).{0,80}"
+      ]
+    },
+    {
+      "id": "siskaperbapo-nganjuk",
+      "url": "https://siskaperbapo.jatimprov.go.id/harga/tabel.nodesign",
+      "metode": "POST",
+      "body": "tanggal=2026-12-12&kabkota=nganjukkab&pasar=",
+      "cari": [
+        "<th[^>]*>[\\s\\S]*?</th>",
+        "<tr[^>]*>[\\s\\S]*?</tr>"
       ]
     }
   ],
