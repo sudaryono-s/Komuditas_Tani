@@ -7,6 +7,7 @@ import {
 } from 'firebase/auth';
 import { auth, konfigurasiAda } from './firebase.js';
 import * as D from './data.js';
+import * as HP from './sumberHp.js';
 
 const { katalog, KOM, WIL, LEVEL, NAMA_SUMBER, rupiah } = D;
 const $ = (s, el = document) => el.querySelector(s);
@@ -327,6 +328,10 @@ LAYAR.admin = async () => {
       <div><select data-uid="${u.uid}" data-f="role" style="width:auto">${opsi(peran, u.role)}</select>
       <label style="margin:4px 0"><input type="checkbox" style="width:auto" data-uid="${u.uid}" data-f="aktif" ${u.aktif ? 'checked' : ''}> aktif</label></div></div>`).join('')}
       ${undangan.filter((i) => !users.some((u) => u.email === i.email)).map((i) => `<div class="baris"><div>${esc(i.nama)}<div class="ket">${esc(i.email)} · diundang (${esc(i.role)})</div></div><button class="kedua" data-hapus="${esc(i.email)}">Batal</button></div>`).join('')}</div>
+    <div class="kartu"><h3>📶 Ambil data lewat HP</h3>
+      <p class="ket">Bapanas & Siskaperbapo menolak server luar negeri, jadi data diambil memakai internet HP ini. ${HP.bisaDariHp() ? '' : '<b>Hanya berfungsi di aplikasi Android (APK), bukan di browser.</b>'}</p>
+      <div class="grid2"><button class="kedua" id="ujiSumber">🔍 Uji Sumber</button><button class="kedua" id="sinkronSkrg">🔄 Sinkron sekarang</button></div>
+      <div id="hasilHp" class="ket" style="margin-top:8px"></div></div>
     <div class="kartu"><h3>Nama tengkulak</h3>${cfg.tengkulak.map((t) => `<label>${t.id}</label><input data-tk="${t.id}" value="${esc(t.nama)}">`).join('')}
       <button class="kedua" id="simpanTk" style="margin-top:8px">Simpan nama</button></div>
     <div class="kartu"><h3>Acuan HPP / HAP (Rp/kg)</h3><p class="ket">${esc(katalog.acuan.catatan)}</p>
@@ -334,6 +339,24 @@ LAYAR.admin = async () => {
       <label>Ambang peringatan harian (%)</label><input type="number" id="amh" value="${cfg.ambang.harianPersen}">
       <label>Ambang peringatan mingguan (%)</label><input type="number" id="amm" value="${cfg.ambang.mingguanPersen}">
       <button class="kedua" id="simpanAc" style="margin-top:8px">Simpan acuan</button></div>`;
+  const kotak = $('#hasilHp');
+  $('#ujiSumber').onclick = async () => {
+    if (!HP.bisaDariHp()) return pesan('Buka lewat aplikasi Android (APK)');
+    $('#ujiSumber').disabled = true;
+    try {
+      const h = await HP.ujiSumber(pengguna, (t) => { kotak.textContent = t; });
+      kotak.innerHTML = h.map((x) => `<div class="baris"><span>${esc(x.id)}</span><span>${x.galat ? '❌ ' + esc(x.galat).slice(0, 60) : `HTTP ${x.status} · ${x.panjang} karakter${x.js ? ` · ${x.js.length} file JS` : ''}`}</span></div>`).join('')
+        + '<p>✅ Hasil uji tersimpan. Kabari Claude: "uji sumber sudah".</p>';
+    } catch (e) { kotak.textContent = 'Gagal: ' + e.message; }
+    $('#ujiSumber').disabled = false;
+  };
+  $('#sinkronSkrg').onclick = async () => {
+    if (!HP.bisaDariHp()) return pesan('Buka lewat aplikasi Android (APK)');
+    $('#sinkronSkrg').disabled = true;
+    try { const r = await HP.sinkronHp(pengguna, { paksa: true, lapor: (t) => { kotak.textContent = t; } }); kotak.textContent = r.length ? r.join(' · ') : 'Belum ada sumber HP yang aktif.'; }
+    catch (e) { kotak.textContent = 'Gagal: ' + e.message; }
+    $('#sinkronSkrg').disabled = false;
+  };
   $('#undang').onclick = async () => {
     const email = $('#ue').value.trim(); if (!email.includes('@')) return pesan('Email tidak valid');
     await D.undang(email, $('#un').value.trim() || email, $('#ur').value); pesan('Undangan dibuat ✔'); buka('admin');
@@ -382,6 +405,10 @@ async function mulai(user) {
   tampilMenu();
   aktifkanPush();
   buka('beranda');
+  // Sinkron otomatis lewat HP, maksimal sekali sehari per sumber (Admin/Entry saja)
+  if (bolehIsi() && HP.bisaDariHp()) {
+    HP.sinkronHp(pengguna).then((r) => { if (r.length) pesan('Data diperbarui: ' + r.join(' · '), 5000); }).catch((e) => console.warn('sinkron HP', e));
+  }
 }
 $('#tombolKeluar').onclick = () => signOut(auth);
 if (konfigurasiAda) onAuthStateChanged(auth, mulai); else layarLogin();

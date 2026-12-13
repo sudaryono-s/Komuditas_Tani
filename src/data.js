@@ -159,6 +159,12 @@ export async function simpanTengkulak(e, user) {
   await hitungTerbaru(idSeri('desa', e.komoditas, 'tengkulak', w));
 }
 
+// Data otomatis yang diambil lewat HP (Bapanas/Siskaperbapo).
+export async function simpanOtomatisHp(b) {
+  await tulisHarga({ ...b, metode: 'auto' });
+  await hitungTerbaru(idSeri(b.sumber, b.komoditas, b.level, b.wilayah));
+}
+
 // Input manual pengganti saat data otomatis gagal.
 export async function simpanManual({ sumber, wilayah, level, tanggal, harga }, user) {
   for (const [komoditas, nilai] of Object.entries(harga)) {

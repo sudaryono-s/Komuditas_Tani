@@ -1,0 +1,42 @@
+{
+  "_petunjuk": "Sumber yang diambil LEWAT HP (internet Indonesia). File ini otomatis disalin ke Firestore config/sumberHp saat workflow Deploy Firebase berjalan, jadi perubahan tidak butuh APK baru.",
+  "versi": 1,
+  "uji": [
+    {
+      "id": "bapanas-beranda",
+      "url": "https://panelharga.badanpangan.go.id/",
+      "cari": ["(https?:)?//[a-zA-Z0-9.-]*badanpangan\\.go\\.id[^\"'\\s)<>]*", "src=\"[^\"]+\\.js[^\"]*\""],
+      "ikutiJs": true,
+      "cariJs": ["https?://[a-zA-Z0-9.-]*badanpangan\\.go\\.id[^\"'`\\s)]*", "[\"'`](/?api/[a-zA-Z0-9/_\\-{}$.]+)"]
+    },
+    { "id": "bapanas-api-v2", "url": "https://api-panelhargav2.badanpangan.go.id/", "cari": [] },
+    {
+      "id": "siskaperbapo-tabel",
+      "url": "https://siskaperbapo.jatimprov.go.id/harga/tabel",
+      "cari": ["<form[^>]*>", "url\\s*:\\s*['\"][^'\"]+['\"]", "\\$\\.(post|get|ajax)\\([^)]{0,200}", "<select[^>]*name=\"[^\"]+\"", "<option value=\"[^\"]*\"[^>]*>[^<]{0,40}"]
+    }
+  ],
+  "sumber": {
+    "bapanas": {
+      "nama": "Panel Harga Bapanas (via HP)",
+      "aktif": false,
+      "format": "json",
+      "metode": "GET",
+      "url": "",
+      "level": {},
+      "wilayah": [],
+      "kodeWilayah": {}
+    },
+    "siskaperbapo": {
+      "nama": "SISKAPERBAPO Jatim (via HP)",
+      "aktif": false,
+      "format": "html",
+      "metode": "POST",
+      "url": "",
+      "body": "",
+      "level": {},
+      "wilayah": [],
+      "kodeWilayah": {}
+    }
+  }
+}

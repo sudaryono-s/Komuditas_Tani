@@ -10,7 +10,7 @@ on:
       tugas:
         description: 'Tugas'
         type: choice
-        options: [harian-1, harian-2, pengingat, mingguan]
+        options: [harian-1, harian-2, pengingat, mingguan, baca-diagnosa]
         default: harian-1
 jobs:
   jalan:
@@ -41,3 +41,5 @@ jobs:
         run: node jobs/pengingat.js
       - if: steps.t.outputs.tugas == 'mingguan'
         run: node jobs/mingguan.js --notif
+      - if: steps.t.outputs.tugas == 'baca-diagnosa'
+        run: node jobs/baca-diagnosa.js

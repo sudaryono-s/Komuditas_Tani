@@ -2,7 +2,7 @@ name: Deploy Firebase (database rules + web)
 on:
   push:
     branches: [main]
-    paths: ['firestore.rules', 'firestore.indexes.json', 'firebase.json', 'src/**', 'index.html', 'public/**', 'shared/**', 'package.json']
+    paths: ['firestore.rules', 'scraper/**', 'firestore.indexes.json', 'firebase.json', 'src/**', 'index.html', 'public/**', 'shared/**', 'package.json']
   workflow_dispatch:
 jobs:
   deploy:
@@ -29,3 +29,8 @@ jobs:
           printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
           npx -y firebase-tools@latest deploy --only firestore,hosting --project "${{ secrets.FIREBASE_PROJECT_ID }}" --non-interactive --force
+      - name: Terapkan konfigurasi sumber HP
+        working-directory: scraper
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: npm install --no-audit --no-fund && node jobs/terapkan-sumber-hp.js

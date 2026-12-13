@@ -17,6 +17,8 @@ service cloud.firestore {
     match /status/{id}   { allow read: if bolehLihat(); allow write: if bolehIsi(); }
     match /mingguan/{id} { allow read: if bolehLihat(); allow write: if false; }
     match /config/{id}   { allow read: if bolehLihat(); allow write: if admin(); }
+    match /sinkron/{id}  { allow read: if bolehLihat(); allow write: if bolehIsi(); }
+    match /diagnosa/{id} { allow read: if admin(); allow create: if admin(); allow delete: if admin(); }
     match /entri/{id} {
       allow read: if bolehLihat();
       allow create: if bolehIsi() && request.resource.data.uid == request.auth.uid
