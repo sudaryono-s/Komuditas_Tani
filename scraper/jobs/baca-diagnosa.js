@@ -13,4 +13,11 @@ for (const d of snap.docs) {
     for (const j of h.js || []) console.log(`  JS ${j.url} | ${j.status ?? ''} ${j.panjang ?? ''} ${j.galat ?? ''}\n    ${(j.temuan || []).join('\n    ')}`);
   }
 }
+// Status sinkron dari HP + harga terbaru yang masuk lewat HP
+for (const d of (await db.collection('sinkron').get()).docs) {
+  const x = d.data();
+  console.log(`\n######## SINKRON ${d.id} | ${x.tanggal} | berhasil=${x.berhasil} | jumlah=${x.jumlah}\n  galat: ${(x.galat || []).join('\n         ')}`);
+  const t = await db.collection('terbaru').where('sumber', '==', d.id).get();
+  for (const r of t.docs) { const v = r.data(); console.log(`  ${r.id} = ${v.harga} (${v.tanggal})`); }
+}
 process.exit(0);
