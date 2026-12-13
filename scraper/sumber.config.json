@@ -204,26 +204,24 @@
     },
     "bps": {
       "nama": "Badan Pusat Statistik (bulanan)",
-      "aktif": false,
+      "aktif": true,
       "format": "bps",
-      "catatan": "Butuh secret BPS_API_KEY (gratis di webapi.bps.go.id). Isi 'var' dengan ID variabel harga gabah, dan 'turvar' dengan pemetaan kode ke komoditas.",
+      "catatan": "Terverifikasi 2026-12-13. Var 1034 = rata-rata harga gabah bulanan tingkat petani (nasional). Diskontinu sejak Januari 2025 (SHPG dihentikan BPS); data sampai Desember 2024. Jawa Timur tidak tersedia.",
       "url": "https://webapi.bps.go.id/v1/api/list/model/data/domain/{domain}/var/{var}/th/{th}/key/{key}",
-      "var": "",
-      "turvar": {
-        "GKP": "gabah_gkp",
-        "GKG": "gabah_gkg"
-      },
+      "var": "1034",
       "domain": {
-        "nasional": "0000",
-        "jatim": "3500"
+        "nasional": "0000"
       },
       "level": {
         "produsen": ""
       },
       "wilayah": [
-        "nasional",
-        "jatim"
-      ]
+        "nasional"
+      ],
+      "vervar": {
+        "1": "gabah_gkp",
+        "2": "gabah_gkg"
+      }
     }
   }
 }
