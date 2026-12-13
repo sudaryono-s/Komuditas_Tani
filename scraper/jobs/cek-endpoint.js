@@ -42,11 +42,12 @@ for (const [id, cfg] of Object.entries(sumberConfig.sumber)) {
 // BPS: cari ID variabel harga gabah (butuh secret BPS_API_KEY)
 if (process.env.BPS_API_KEY) {
   for (const domain of ['0000', '3500']) {
-    const url = `https://webapi.bps.go.id/v1/api/list/model/var/lang/ind/domain/${domain}/keyword/gabah/key/${process.env.BPS_API_KEY}`;
+    const url = `https://webapi.bps.go.id/v1/api/list/model/var/domain/${domain}/key/${process.env.BPS_API_KEY}?keyword=gabah`;
     console.log(`\n---------- BPS variabel 'gabah' domain ${domain}`);
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(30000) });
-      const j = await res.json();
+      const teks = await res.text(); let j = {};
+      try { j = JSON.parse(teks); } catch { console.log('Bukan JSON:', teks.slice(0, 300)); }
       console.log(`HTTP ${res.status} | status ${j.status} | ${j['data-availability']}`);
       for (const v of (j.data?.[1] || [])) console.log(`var ${v.var_id} | ${v.title} | ${v.unit || ''} | subjek: ${v.sub_name || ''}`);
     } catch (e) { console.log('GAGAL:', e.message, e.cause?.code || ''); }

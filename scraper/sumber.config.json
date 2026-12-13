@@ -207,7 +207,7 @@
       "aktif": false,
       "format": "bps",
       "catatan": "Butuh secret BPS_API_KEY (gratis di webapi.bps.go.id). Isi 'var' dengan ID variabel harga gabah, dan 'turvar' dengan pemetaan kode ke komoditas.",
-      "url": "https://webapi.bps.go.id/v1/api/list/model/data/lang/ind/domain/{domain}/var/{var}/th/{th}/key/{key}",
+      "url": "https://webapi.bps.go.id/v1/api/list/model/data/domain/{domain}/var/{var}/th/{th}/key/{key}",
       "var": "",
       "turvar": {
         "GKP": "gabah_gkp",
